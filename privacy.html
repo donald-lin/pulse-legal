@@ -25,7 +25,7 @@
 <body>
   <header>
     <h1>Pulse and Ember Privacy Policy</h1>
-    <p class="muted">Last updated: July 20, 2026</p>
+    <p class="muted">Last updated: December 21, 2026</p>
     <nav><a href="index.html">Support home</a></nav>
   </header>
 
@@ -59,8 +59,19 @@
         through an eligible feature.</li>
       <li><strong>Approximate location:</strong> If a Pulse user enables reunion
         alerts, a rounded approximate location and timestamp are shared with the
-        paired partner. Pulse may continue this feature in the background while it
-        is visibly enabled.</li>
+        paired partner. This happens only while the Pulse app is open, and the
+        user can stop sharing at any time.</li>
+      <li><strong>Last heartbeat:</strong> When a Pulse user sends a heartbeat,
+        that one heart-rate value and its time are kept so the partner can feel it
+        again. Each new one replaces the last, and it is removed when the pairing
+        ends.</li>
+      <li><strong>Morse messages:</strong> The latest short message a Pulse user
+        sends in Morse is kept so the partner can feel and read it. Each new one
+        replaces the last, and it is removed when the pairing ends.</li>
+      <li><strong>Notifications:</strong> If a user turns on notifications in
+        Pulse, we store the device's push token and link it to the anonymous user
+        ID so a partner's touch can be delivered. The notification never says what
+        was sent.</li>
       <li><strong>Purchases:</strong> RevenueCat processes App Store purchase
         history, subscription status, and an app user ID to validate purchases,
         provide entitlements, restore access, prevent fraud, and provide purchase
@@ -83,14 +94,17 @@
     <h2>Service providers</h2>
     <p>We use Google Firebase Authentication, Cloud Firestore, and Realtime Database
       for accounts, pairing, live sync, and cloud records. We use RevenueCat for
-      purchase validation and subscription entitlements. Apple provides HealthKit,
-      StoreKit, and App Store billing. These providers process data under their own
+      purchase validation and subscription entitlements. We use Cloudflare to
+      confirm subscriptions and pairings and to hand notifications to Apple. Apple
+      provides HealthKit, StoreKit, push notifications, and App Store billing. These providers process data under their own
       terms and privacy commitments.</p>
 
     <h2>Retention and deletion</h2>
     <p>Local results remain on the device until the user deletes them through the
       app or removes the app. Cloud records remain while needed to provide the
-      selected feature. In Ember, Settings > Delete Account removes the anonymous
+      selected feature. In Pulse, Settings > Delete account and data
+      ends the pairing and removes the anonymous account, the push token, and the
+      moments the user sent. In Ember, Settings > Delete Account removes the anonymous
       identity, the user's cloud records, live sensor entries, and local score
       history, and disconnects the partner. A user may also request deletion at the
       email below. Records created by a partner may remain in that partner's
