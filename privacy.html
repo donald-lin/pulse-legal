@@ -25,7 +25,7 @@
 <body>
   <header>
     <h1>Pulse and Ember Privacy Policy</h1>
-    <p class="muted">Last updated: December 25, 2026</p>
+    <p class="muted">Last updated: December 27, 2026</p>
     <nav><a href="index.html">Support home</a></nav>
   </header>
 
@@ -39,9 +39,21 @@
     <p>Rhythm Check and Heat up in Pulse, and sessions in Ember, process microphone
       input in memory only after the user starts them. They calculate numeric metrics such
       as sound cadence, relative intensity, event count, clipping ratio, and signal
-      confidence. Raw microphone audio is not recorded, saved to a file, uploaded,
-      transcribed, replayed, or used to identify a speaker, gender, words, or
-      sexual content.</p>
+      confidence. Microphone audio is never uploaded, transcribed, or used to identify
+      a speaker, gender, words, or sexual content, in either app.</p>
+    <p><strong>Ember</strong> never records. <strong>Pulse</strong> records nothing in
+      Rhythm Check, and nothing in Heat up unless it is started with the button that
+      says both people agree to record (version 1.0.11 and later). In that case the
+      sound of that one session is saved as a file on that iPhone only: encrypted by
+      iOS and left out of iCloud backups. Opening it again later takes Face ID or the
+      passcode. A red
+      dot is shown while it records. The user can play it, delete it, save a copy, or
+      make a short film of up to thirty seconds from it. We never receive it. The
+      partner is told that sound was kept and can have it deleted, or turn recording
+      off for the pair in Settings. Ending the pairing deletes these files from Pulse.
+      Copies the user saved or shared elsewhere are outside our control.</p>
+    <p>When users mark a moment of a session, Pulse keeps that session's numbers on
+      the device to adjust Heat up to the two of them.</p>
     <p>Motion signals are reduced to rhythm and intensity values. Data that remains
       only on the device is not collected by us.</p>
 
@@ -77,8 +89,8 @@
         private pair so both phones grow the same flowers.</li>
       <li><strong>Notifications:</strong> If a user turns on notifications in
         Pulse, we store the device's push token and link it to the anonymous user
-        ID so a partner's touch can be delivered. The notification never says what
-        was sent.</li>
+        ID so a partner's touch can be delivered. For touches it only says that
+        the partner is thinking of them. When flowers or a present arrive, it says so.</li>
       <li><strong>Purchases:</strong> RevenueCat processes App Store purchase
         history, subscription status, and an app user ID to validate purchases,
         provide entitlements, restore access, prevent fraud, and provide purchase
@@ -94,9 +106,15 @@
 
     <h2>Partner sharing and consent</h2>
     <p>Live metrics and shared history are available only inside a private pair and
-      only when the user enables the relevant sharing control. Both apps ask the user
+      only when the user enables the relevant sharing control. After Heat up, the
+      partner's iPhone receives a result card: a curve, a few times and counts,
+      whether sound was kept, and the settings Heat up adjusted. It passes through our
+      database without any sound. It is removed when the partner's app reads it, or
+      replaced by the next one, and it is no longer shown after a day.
+      Both apps ask the user
       to confirm that everyone present agrees before microphone analysis starts.
-      Users must not use either app for covert monitoring or recording.</p>
+      Users must not use either app for covert monitoring or recording. Recording a
+      person without their consent is illegal in many places.</p>
 
     <h2>Service providers</h2>
     <p>We use Google Firebase Authentication, Cloud Firestore, and Realtime Database
