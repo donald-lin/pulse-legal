@@ -25,7 +25,7 @@
 <body>
   <header>
     <h1>Pulse and Ember Privacy Policy</h1>
-    <p class="muted">Last updated: December 27, 2026</p>
+    <p class="muted">Last updated: January 2, 2027</p>
     <nav><a href="index.html">Support home</a></nav>
   </header>
 
@@ -39,22 +39,35 @@
     <p>Rhythm Check and Heat up in Pulse, and sessions in Ember, process microphone
       input in memory only after the user starts them. They calculate numeric metrics such
       as sound cadence, relative intensity, event count, clipping ratio, and signal
-      confidence. Microphone audio is never uploaded, transcribed, or used to identify
-      a speaker, gender, words, or sexual content, in either app.</p>
+      confidence. Microphone audio is never transcribed or used to identify a speaker,
+      gender, words, or sexual content, in either app. Only the sound of a Heat up session
+      can leave an iPhone, encrypted for the partner's iPhone, as described below.</p>
     <p><strong>Ember</strong> never records. <strong>Pulse</strong> records nothing in
       Rhythm Check. Heat up (version 1.0.11 and later) records its sound when it is
       started, on the iPhone or from the Apple Watch, unless this is turned off. Both say
       so right under the Start button, and the switch for it is on the iPhone. If
       Pulse isn't open on the iPhone, the watch does the recording, sends it to the
       user's own iPhone, and deletes it from the watch. The
-      sound of that one session is saved as a file on that iPhone only: encrypted by
+      sound of that one session is saved as a file on that iPhone, encrypted by
       iOS and left out of iCloud backups. Opening it again later takes Face ID or the
       passcode. A red
-      dot is shown while it records. The user can play it, delete it, save a copy, or
-      make a short film of up to thirty seconds from it. We never receive it. The
-      partner is told that sound was kept and can have it deleted, or turn recording
-      off for the pair in Settings. Ending the pairing deletes these files from Pulse.
-      Copies the user saved or shared elsewhere are outside our control.</p>
+      dot is shown while it records.</p>
+    <p><strong>Both partners get the sound</strong> (version 1.0.13 and later). Before it
+      leaves the iPhone that recorded it, Pulse encrypts it for a key that only the
+      partner's iPhone has. The encrypted file waits on our server at Cloudflare until
+      the partner's iPhone has fetched it, and is then deleted; if that doesn't happen, it
+      is deleted after seven days. We don't have the key and can't listen to it. Each
+      iPhone remembers the other's key and asks the user before it accepts a new one. Both
+      can compare a lock code in Settings to make sure that nobody is in between. Our server
+      does see that something was sent, when, between which two accounts, and how large it
+      is. Sessions
+      recorded with earlier versions stay on the iPhone that recorded them unless the user
+      chooses to send them.</p>
+    <p>Each partner can play the sound, delete it, save a copy, or make a short film of up
+      to thirty seconds from it. Deleting it on one iPhone deletes it on both, as soon as
+      Pulse is opened on the other. Each partner can turn recording off for the pair in
+      Settings. Ending the pairing deletes these files from Pulse.
+      Copies a user saved or shared elsewhere are outside our control.</p>
     <p>When users mark a moment of a session, Pulse keeps that session's numbers on
       the device to adjust Heat up to the two of them.</p>
     <p>Motion signals are reduced to rhythm and intensity values. Data that remains
@@ -91,10 +104,13 @@
         color of a week's flowers, that color, the week, the time, and who wished are
         kept in the private pair so both phones grow the same flowers. So is the name
         they give to their latest bouquet, until they change it or the pairing ends.</li>
+      <li><strong>Touches made offline:</strong> A tap, hug, or poke that the partner
+        couldn't feel right away is kept with the time it was made until the partner opens
+        Pulse, for seven days at most.</li>
       <li><strong>Notifications:</strong> If a user turns on notifications in
         Pulse, we store the device's push token and link it to the anonymous user
         ID so a partner's touch can be delivered. For touches it only says that
-        the partner is thinking of them. When flowers or a present arrive, it says so.</li>
+        the partner is thinking of them, or was earlier. When flowers or a present arrive, it says so.</li>
       <li><strong>Purchases:</strong> RevenueCat processes App Store purchase
         history, subscription status, and an app user ID to validate purchases,
         provide entitlements, restore access, prevent fraud, and provide purchase
@@ -111,10 +127,11 @@
     <h2>Partner sharing and consent</h2>
     <p>Live metrics and shared history are available only inside a private pair and
       only when the user enables the relevant sharing control. After Heat up, the
-      partner's iPhone receives a result card: a curve, a few times and counts,
-      whether sound was kept, and the settings Heat up adjusted. It passes through our
-      database without any sound. It is removed when the partner's app reads it, or
-      replaced by the next one, and it is no longer shown after a day.
+      partner's iPhone receives a result card: a curve, a few times and counts, the moments
+      the user marked, whether sound was kept, and the settings Heat up adjusted. It passes
+      through our database and is removed when the partner's app reads it; after seven days
+      it is no longer shown. When both use version 1.0.13 or later, it is encrypted for the
+      partner's iPhone in the same way as the sound, which goes separately.
       Both apps ask the user
       to confirm that everyone present agrees before microphone analysis starts.
       Users must not use either app for covert monitoring or recording. Recording a
@@ -124,7 +141,8 @@
     <p>We use Google Firebase Authentication, Cloud Firestore, and Realtime Database
       for accounts, pairing, live sync, and cloud records. We use RevenueCat for
       purchase validation and subscription entitlements. We use Cloudflare to
-      confirm subscriptions and pairings and to hand notifications to Apple. Apple
+      confirm subscriptions and pairings, to hand notifications to Apple, and to pass
+      encrypted Heat up sound from one partner's iPhone to the other's. Apple
       provides HealthKit, StoreKit, push notifications, and App Store billing. These providers process data under their own
       terms and privacy commitments.</p>
 
